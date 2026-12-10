@@ -1,26 +1,52 @@
 # Order Editor
 
-A full-stack order management application built as part of a Senior Full-Stack Developer technical assessment.
+A full-stack order editing application built as a technical assessment.
 
 ## Tech Stack
 
-- **Backend:** ASP.NET Core, C#, Entity Framework Core
-- **Frontend:** React, TypeScript
-- **Persistence:** SQLite and in-memory storage
-- **Testing:** xUnit and frontend testing tools
+### Backend
 
-## Overview
+- .NET 10
+- ASP.NET Core Web API
+- Entity Framework Core
+- SQLite
 
-The application allows users to view and edit an existing customer order, manage its products and quantities, and save changes through a backend API.
+### Frontend
 
-The project focuses on clean separation of concerns, reliable data handling, backend validation, persistence, and automated testing.
+- React
+- TypeScript
+- Vite
 
-## Project Structure
+## Architecture
 
-The solution is organized into separate backend projects, with an independent frontend application.
+Describe the backend projects and their responsibilities.
 
-Detailed architecture and implementation decisions are documented in [`docs/decisions.md`](docs/decisions.md).
+## Features
 
-## Status
+List the implemented functionality.
 
-The project is currently in its initial setup phase. Implementation progress is tracked in [`docs/project-status.md`](docs/project-status.md).
+## Getting Started
+
+Backend setup and run instructions.
+
+Frontend setup and run instructions.
+
+## API Endpoints
+
+| Method | Endpoint         | Description         |
+| ------ | ---------------- | ------------------- |
+| GET    | /api/products    | Get product catalog |
+| GET    | /api/orders/{id} | Get order           |
+| PUT    | /api/orders/{id} | Update order        |
+
+## Testing
+
+Backend and frontend test instructions.
+
+## Design Decisions
+
+Link to `docs/decisions.md`.
+
+## Limitations
+
+List known limitations and unfinished work.
