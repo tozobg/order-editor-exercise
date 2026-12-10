@@ -9,7 +9,8 @@ export type OrderEditorAction =
   | { type: "initialize"; items: OrderItem[] }
   | { type: "add-product"; product: Product }
   | { type: "update-quantity"; productId: string; quantity: number }
-  | { type: "remove-product"; productId: string };
+  | { type: "remove-product"; productId: string }
+  | { type: "mark-saved"; items: OrderItem[] };
 
 export const initialOrderEditorState: OrderEditorState = {
   items: [],
@@ -56,6 +57,7 @@ export function orderEditorReducer(
         items: [...state.items, newItem],
       };
     }
+
     case "update-quantity":
       if (action.quantity < 1 || !Number.isInteger(action.quantity)) {
         return state;
@@ -79,6 +81,12 @@ export function orderEditorReducer(
           (item) => item.productId !== action.productId,
         ),
       };
+
+    case "mark-saved":
+      return {
+        items: action.items,
+      };
+
     default:
       return state;
   }

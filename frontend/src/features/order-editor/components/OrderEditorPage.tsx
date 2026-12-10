@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useState } from "react";
-import { getOrder } from "../../../services/api/orders.api";
+import { getOrder, updateOrder } from "../../../services/api/orders.api";
 import { getProducts } from "../../../services/api/products.api";
 import type { Order } from "../types/order.types";
 import type { Product } from "../types/product.types";
@@ -18,6 +18,10 @@ function OrderEditorPage() {
   );
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [saveSuccess, setSaveSuccess] = useState(false);
+  const [simulateNextFailure, setSimulateNextFailure] = useState(false);
 
   useEffect(() => {
     const loadData = async () => {
@@ -42,6 +46,46 @@ function OrderEditorPage() {
 
     loadData();
   }, []);
+
+  const handleSave = async () => {
+    if (!order || isSaving || editorState.items.length === 0) {
+      return;
+    }
+
+    const shouldSimulateFailure = simulateNextFailure;
+    setSimulateNextFailure(false);
+
+    try {
+      setIsSaving(true);
+      setSaveError(null);
+      setSaveSuccess(false);
+
+      const savedOrder = await updateOrder(
+        order.id,
+        {
+          items: editorState.items.map((item) => ({
+            productId: item.productId,
+            quantity: item.quantity,
+          })),
+        },
+        shouldSimulateFailure,
+      );
+
+      setOrder(savedOrder);
+      dispatch({
+        type: "mark-saved",
+        items: savedOrder.items,
+      });
+
+      setSaveSuccess(true);
+    } catch {
+      setSaveError(
+        "Failed to save order. Your changes are preserved. Please try again.",
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   const totalInCents = editorState.items.reduce(
     (total, item) => total + item.lineTotalInCents,
@@ -101,6 +145,7 @@ function OrderEditorPage() {
 
                 <button
                   className="add-button"
+                  disabled={isSaving}
                   onClick={() => dispatch({ type: "add-product", product })}
                 >
                   Add
@@ -144,7 +189,7 @@ function OrderEditorPage() {
                             quantity: item.quantity - 1,
                           })
                         }
-                        disabled={item.quantity <= 1}
+                        disabled={isSaving || item.quantity <= 1}
                         aria-label={`Decrease ${item.productName} quantity`}
                       >
                         −
@@ -160,6 +205,7 @@ function OrderEditorPage() {
                             quantity: item.quantity + 1,
                           })
                         }
+                        disabled={isSaving}
                         aria-label={`Increase ${item.productName} quantity`}
                       >
                         +
@@ -168,6 +214,7 @@ function OrderEditorPage() {
 
                     <button
                       className="remove-button"
+                      disabled={isSaving}
                       onClick={() =>
                         dispatch({
                           type: "remove-product",
@@ -188,9 +235,37 @@ function OrderEditorPage() {
             <strong>{(totalInCents / 100).toFixed(2)} EUR</strong>
           </div>
 
-          <button className="save-button" disabled>
-            Save Order
+          {import.meta.env.DEV && (
+            <label className="failure-simulation">
+              <input
+                type="checkbox"
+                checked={simulateNextFailure}
+                onChange={(event) =>
+                  setSimulateNextFailure(event.target.checked)
+                }
+              />
+              Simulate next save failure
+            </label>
+          )}
+
+          <button
+            className="save-button"
+            onClick={handleSave}
+            disabled={isSaving || editorState.items.length === 0}
+          >
+            {isSaving ? "Saving..." : "Save Order"}
           </button>
+          {saveError && (
+            <p className="save-error" role="alert">
+              {saveError}
+            </p>
+          )}
+
+          {saveSuccess && (
+            <p className="save-success" role="status">
+              Order saved successfully!
+            </p>
+          )}
         </section>
       </div>
     </main>

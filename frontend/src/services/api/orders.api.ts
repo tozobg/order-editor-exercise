@@ -15,10 +15,14 @@ export const getOrder = async (id: string): Promise<Order> => {
 export const updateOrder = async (
   id: string,
   request: UpdateOrderRequest,
+  simulateFailure = false,
 ): Promise<Order> => {
   const response = await apiClient.put<Order>(
     `${ORDERS_ENDPOINT}/${id}`,
     request,
+    {
+      headers: simulateFailure ? { "X-Simulate-Failure": "true" } : undefined,
+    },
   );
 
   return response.data;
