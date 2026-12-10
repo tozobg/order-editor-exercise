@@ -1,7 +1,16 @@
 using Microsoft.EntityFrameworkCore;
+using OrderEditor.Api.ExceptionHandling;
+using OrderEditor.Api.Services;
+using OrderEditor.Core.Interfaces.Services;
 using OrderEditor.Data.Context;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Services
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ISaveFailureSimulator, HttpSaveFailureSimulator>();
 
 // Storage provider
 var storageProvider = builder.Configuration["StorageProvider"];
@@ -41,6 +50,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
 
