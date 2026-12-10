@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="OrderEditor.Api/OrderEditor.Api.csproj" />
+  <Project Path="OrderEditor.Core/OrderEditor.Core.csproj" />
+  <Project Path="OrderEditor.Data/OrderEditor.Data.csproj" />
+  <Project Path="OrderEditor.Models/OrderEditor.Models.csproj" />
+  <Project Path="OrderEditor.Tests/OrderEditor.Tests.csproj" />
+</Solution>
