@@ -1,8 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using OrderEditor.Api.ExceptionHandling;
 using OrderEditor.Api.Services;
+using OrderEditor.Core.Interfaces;
 using OrderEditor.Core.Interfaces.Services;
+using OrderEditor.Core.Services;
 using OrderEditor.Data.Context;
+using OrderEditor.Data.UnitOfWork;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +14,8 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ISaveFailureSimulator, HttpSaveFailureSimulator>();
+builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<IUnitOfWork, SqliteUnitOfWork>();
 
 // Storage provider
 var storageProvider = builder.Configuration["StorageProvider"];

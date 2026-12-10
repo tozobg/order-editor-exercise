@@ -8,5 +8,5 @@ public interface IOrderService
     Task<OrderDto> GetOrderAsync(Guid id);
     Task<IEnumerable<ProductDto>> GetProductsAsync();
 
-    Task<OrderDto> SaveOrderAsync(Guid id, SaveOrderDto dto);
+    Task<OrderDto> UpdateOrderAsync(Guid id, SaveOrderDto dto);
 }

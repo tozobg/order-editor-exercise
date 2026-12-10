@@ -46,7 +46,7 @@ public class OrderService : IOrderService
         });
     }
 
-    public async Task<OrderDto> SaveOrderAsync(Guid id, SaveOrderDto dto)
+    public async Task<OrderDto> UpdateOrderAsync(Guid id, SaveOrderDto dto)
     {
         DtoValidator.Validate(dto);
 
@@ -124,7 +124,7 @@ public class OrderService : IOrderService
 
         foreach (var item in newOrderItems)
         {
-            order.Items.Add(item);
+            await _unitOfWork.OrderItems.AddAsync(item);
         }
 
         await _unitOfWork.CompleteAsync();
